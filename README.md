@@ -1,54 +1,52 @@
-<<<<<<< HEAD
 # Service Marketplace - Frontend (Next.js + Redux Toolkit)
 
 ## Tech Stack
 - Next.js 14 (App Router) + TypeScript
 - Redux Toolkit + React Redux (State Management)
 - Tailwind CSS
-- Axios (Backend API Call)
-- JWT Token Cookie-তে রাখা হয়, Middleware দিয়ে Route Protection
+- Axios (Backend API Calls)
+- JWT Token stored in Cookies, Route Protection via Middleware
 
-## Backend-এর সাথে সংযোগ
-এই Frontend `backend/` (FastAPI) প্রজেক্টের সাথে সংযুক্ত হয়ে কাজ করে। Backend আগে চালু করতে হবে।
+## Connection with Backend
+This Frontend works connected with the `backend/` (FastAPI) project. The Backend must be started first.
 
 ## Local Setup
 
-### ১. Dependencies Install করুন
+### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-### ২. Environment Variable সেট করুন
+### 2. Set Environment Variables
 ```bash
 cp .env.local.example .env.local
 ```
-`.env.local`-এ Backend API URL ঠিক আছে কিনা দেখুন:
-```
-NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
-```
+Check that the Backend API URL is correct in `.env.local`:
 
-### ৩. Development Server চালু করুন
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+
+### 3. Start the Development Server
 ```bash
 npm run dev
 ```
 
-Frontend চলবে: `http://localhost:3000`
+Frontend will run at: `http://localhost:3000`
 
-## Folder Structure (সংক্ষেপে)
-- `src/app/` — Next.js App Router Pages (Route Group দিয়ে Auth/User/Vendor/Admin আলাদা করা)
-- `src/components/` — UI, Layout, Auth, Marketplace, Checkout, Vendor, Admin Component
-- `src/store/` — Redux Toolkit Store ও Slices (auth, service, order, vendor, admin)
-- `src/lib/api/` — Backend-এর প্রতিটা Endpoint-এর জন্য আলাদা API Function
-- `src/middleware.ts` — Role-Based Route Protection (Edge-এ চলে)
+## Folder Structure (Summary)
+- `src/app/` — Next.js App Router Pages (Auth/User/Vendor/Admin separated using Route Groups)
+- `src/components/` — UI, Layout, Auth, Marketplace, Checkout, Vendor, Admin Components
+- `src/store/` — Redux Toolkit Store and Slices (auth, service, order, vendor, admin)
+- `src/lib/api/` — Separate API functions for each Backend endpoint
+- `src/middleware.ts` — Role-Based Route Protection (runs at the Edge)
 
-## Authentication ও RBAC কীভাবে কাজ করে
-1. Login করার পর Backend থেকে JWT Token পাওয়া যায়, যা Cookie-তে (`access_token`, `user_role`) রাখা হয়
-2. প্রতিটা Axios Request-এ Interceptor দিয়ে Token Header-এ যুক্ত করা হয়
-3. `middleware.ts` প্রতিটা Protected Route-এ ঢোকার আগে Cookie Check করে — Role না মিললে `/unauthorized`-এ Redirect করে
-4. Client-Side-এ `ProtectedRoute` Component দিয়ে Double-Check করা হয় (Middleware bypass হলেও সুরক্ষিত থাকে)
-5. 401 Response পেলে Axios Interceptor Auto-Logout করে Login Page-এ পাঠিয়ে দেয়
+## How Authentication & RBAC Works
+1. After Login, a JWT Token is received from the Backend and stored in Cookies (`access_token`, `user_role`)
+2. An Axios Interceptor attaches the Token to the Authorization Header on every request
+3. `middleware.ts` checks the Cookie before entering any Protected Route — redirects to `/unauthorized` if the Role doesn't match
+4. On the Client-Side, the `ProtectedRoute` Component performs a Double-Check (stays protected even if Middleware is bypassed)
+5. On receiving a 401 Response, the Axios Interceptor automatically logs the user out and redirects to the Login Page
 
-## Test Login (Backend Seed Data দিয়ে)
+## Test Login (Using Backend Seed Data)
 | Role   | Email                  | Password   |
 |--------|------------------------|------------|
 | Admin  | admin@marketplace.com  | Admin123!  |
@@ -60,7 +58,4 @@ Frontend চলবে: `http://localhost:3000`
 npm run build
 npm run start
 ```
-Vercel-এ Deploy করার সময় Environment Variable-এ `NEXT_PUBLIC_API_URL` দিতে হবে (VPS-এ চলা Backend-এর Public URL)।
-=======
-# task4_fontend
->>>>>>> e599b2f43d8084dc9adf9a604cebf474a5cf986e
+When deploying on Vercel, the `NEXT_PUBLIC_API_URL` Environment Variable must be set (the Public URL of the Backend running on the VPS).
