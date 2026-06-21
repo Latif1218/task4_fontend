@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Service Marketplace - Frontend (Next.js + Redux Toolkit)
 
 ## Tech Stack
@@ -60,3 +61,6 @@ npm run build
 npm run start
 ```
 Vercel-এ Deploy করার সময় Environment Variable-এ `NEXT_PUBLIC_API_URL` দিতে হবে (VPS-এ চলা Backend-এর Public URL)।
+=======
+# task4_fontend
+>>>>>>> e599b2f43d8084dc9adf9a604cebf474a5cf986e
